@@ -7,7 +7,8 @@ __pycache__/
 *.pyc
 .pytest_cache/
 .DS_Store
-CMakeFiles/
+qt_dashboard/CMakeLists
+qt_dashboard/build
 CMakeCache.txt
 cmake_install.cmake
 Makefile
@@ -16,3 +17,10 @@ Makefile
 *.key
 *.crt
 passwords
+ros2_ws/build/
+ros2_ws/install/
+ros2_ws/log/
+ros2_ws/src/ros_mqtt_bridge/__pycache__
+ros2_ws/src/vehicle_ai_nodes/vehicle_ai_nodes/__pycache__
+ros2_ws/src/vehicle_can_bridge/vehicle_can_bridge/__pycache__
+ros2_ws/src/vehicle_interfaces/CMakeLists
