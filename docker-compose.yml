@@ -1,0 +1,23 @@
+services:
+  mqtt-broker:
+    image: eclipse-mosquitto:2
+    container_name: vehicle_mqtt
+    ports:
+      - "${MQTT_BIND_HOST:-127.0.0.1}:${MQTT_PORT:-1883}:1883"
+    volumes:
+      - ./mosquitto.conf:/mosquitto/config/mosquitto.conf:ro
+      - ./mosquitto.acl:/mosquitto/config/acl:ro
+      - ./passwords:/mosquitto/config/passwords:ro
+
+  cloud_service:
+    image: python:3.12-slim
+    container_name: vehicle_cloud_receiver
+    working_dir: /app
+    command: python cloud_receiver.py
+    environment:
+      CLOUD_RECEIVER_HOST: ${CLOUD_RECEIVER_HOST:-0.0.0.0}
+      CLOUD_RECEIVER_PORT: ${CLOUD_RECEIVER_PORT:-8080}
+    ports:
+      - "${CLOUD_RECEIVER_BIND_HOST:-127.0.0.1}:${CLOUD_RECEIVER_PORT:-8080}:8080"
+    volumes:
+      - ./cloud_service:/app:ro

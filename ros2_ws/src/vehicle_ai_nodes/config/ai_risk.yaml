@@ -1,0 +1,9 @@
+ai_risk_node:
+  ros__parameters:
+    speed_limit: 100.0
+    fuel_low_threshold: 15.0
+    rpm_high_threshold: 5500.0
+    steering_angle_threshold: 25.0
+    minimum_safe_fuel: 10.0
+    minimum_safe_range: 30.0
+    lane_departure_offset_m: 0.35

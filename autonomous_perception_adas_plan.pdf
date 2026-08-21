@@ -1,0 +1,395 @@
+%PDF-1.4
+%‚„œ”
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [7 0 R 9 0 R 11 0 R 13 0 R 15 0 R 17 0 R] /Count 6 >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>
+endobj
+5 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Courier >>
+endobj
+6 0 obj
+<< /Length 3840 >>
+stream
+BT /F2 18 Tf 54 736 Td (Autonomous Perception and ADAS Expansion Plan) Tj ET
+BT /F1 10 Tf 54 708 Td (For the Vehicle ROS 2 EdgeX Qt AI workspace. Generated as a practical architecture note for) Tj ET
+BT /F1 10 Tf 54 695 Td (adding real lane detection, blind spot detection, and modern ADAS/autonomy perception features) Tj ET
+BT /F1 10 Tf 54 682 Td (into the existing ROS 2, MQTT, Qt, and cloud stack.) Tj ET
+BT /F2 13 Tf 54 665 Td (Executive Direction) Tj ET
+BT /F1 10 Tf 54 646 Td (- Do not put real perception models directly inside the existing ai_risk_node. Add a) Tj ET
+BT /F1 10 Tf 54 633 Td (  perception layer before it, then evolve ai_risk_node into an ADAS supervisor that consumes) Tj ET
+BT /F1 10 Tf 54 620 Td (  validated perception outputs.) Tj ET
+BT /F1 10 Tf 54 605 Td (- Use hosted NVIDIA API/NIM only for non-real-time tasks such as incident summaries, operator) Tj ET
+BT /F1 10 Tf 54 592 Td (  explanations, documentation, and offline analysis. Frame-by-frame ADAS needs local GPU) Tj ET
+BT /F1 10 Tf 54 579 Td (  inference.) Tj ET
+BT /F1 10 Tf 54 564 Td (- Run perception locally on Jetson or an NVIDIA dGPU with TensorRT or Triton. Use ROS 2 topics) Tj ET
+BT /F1 10 Tf 54 551 Td (  for sensor input, perception outputs, fusion, diagnostics, and dashboard state.) Tj ET
+BT /F1 10 Tf 54 536 Td (- Keep all control-affecting behavior deterministic and safety-gated. Perception confidence,) Tj ET
+BT /F1 10 Tf 54 523 Td (  sensor freshness, timeouts, and fallback states must be explicit.) Tj ET
+BT /F2 13 Tf 54 508 Td (Current Stack) Tj ET
+BT /F3 8.5 Tf 54 489 Td (can_bridge_node) Tj ET
+BT /F3 8.5 Tf 54 478.5 Td (  publishes /vehicle/state) Tj ET
+BT /F3 8.5 Tf 54 468 Td (      |) Tj ET
+BT /F3 8.5 Tf 54 457.5 Td (      v) Tj ET
+BT /F3 8.5 Tf 54 447 Td (ai_risk_node) Tj ET
+BT /F3 8.5 Tf 54 436.5 Td (  subscribes /vehicle/state) Tj ET
+BT /F3 8.5 Tf 54 426 Td (  publishes /vehicle/ai_state) Tj ET
+BT /F3 8.5 Tf 54 415.5 Td (      |) Tj ET
+BT /F3 8.5 Tf 54 405 Td (      v) Tj ET
+BT /F3 8.5 Tf 54 394.5 Td (ros_to_mqtt_node) Tj ET
+BT /F3 8.5 Tf 54 384 Td (  publishes vehicle/dashboard/state) Tj ET
+BT /F3 8.5 Tf 54 373.5 Td (      |) Tj ET
+BT /F3 8.5 Tf 54 363 Td (      +--> Qt/QML dashboard) Tj ET
+BT /F3 8.5 Tf 54 352.5 Td (      +--> cloud_receiver / EdgeX export) Tj ET
+BT /F1 10 Tf 54 336 Td (The current system is a good foundation for telemetry, HMI display, MQTT export, and) Tj ET
+BT /F1 10 Tf 54 323 Td (deterministic risk/ADAS simulation. The gap is real sensor perception: camera/radar/LiDAR input,) Tj ET
+BT /F1 10 Tf 54 310 Td (model inference, tracking, fusion, and health monitoring.) Tj ET
+BT /F2 13 Tf 54 293 Td (Target Architecture) Tj ET
+BT /F3 8.5 Tf 54 274 Td (Sensors) Tj ET
+BT /F3 8.5 Tf 54 263.5 Td (  front camera, side/rear cameras, radar, IMU, GNSS, CAN) Tj ET
+BT /F3 8.5 Tf 54 253 Td (        |) Tj ET
+BT /F3 8.5 Tf 54 242.5 Td (        v) Tj ET
+BT /F3 8.5 Tf 54 232 Td (ROS 2 sensing layer) Tj ET
+BT /F3 8.5 Tf 54 221.5 Td (  /sensors/camera/front/image_raw) Tj ET
+BT /F3 8.5 Tf 54 211 Td (  /sensors/camera/left_rear/image_raw) Tj ET
+BT /F3 8.5 Tf 54 200.5 Td (  /sensors/camera/right_rear/image_raw) Tj ET
+BT /F3 8.5 Tf 54 190 Td (  /sensors/radar/*) Tj ET
+BT /F3 8.5 Tf 54 179.5 Td (  /vehicle/state) Tj ET
+BT /F3 8.5 Tf 54 169 Td (        |) Tj ET
+BT /F3 8.5 Tf 54 158.5 Td (        v) Tj ET
+BT /F3 8.5 Tf 54 148 Td (Perception layer) Tj ET
+BT /F3 8.5 Tf 54 137.5 Td (  lane_detector_node) Tj ET
+BT /F3 8.5 Tf 54 127 Td (  object_detector_node) Tj ET
+BT /F3 8.5 Tf 54 116.5 Td (  blind_spot_node) Tj ET
+BT /F3 8.5 Tf 54 106 Td (  traffic_light_node) Tj ET
+BT /F3 8.5 Tf 54 95.5 Td (  free_space_node) Tj ET
+BT /F3 8.5 Tf 54 85 Td (        |) Tj ET
+BT /F3 8.5 Tf 54 74.5 Td (        v) Tj ET
+BT /F1 8 Tf 54 28 Td (Vehicle ROS 2 EdgeX Qt AI - Autonomous Perception Plan - Page 1) Tj ET
+endstream
+endobj
+7 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> >> /Contents 6 0 R >>
+endobj
+8 0 obj
+<< /Length 3907 >>
+stream
+BT /F3 8.5 Tf 54 736 Td (Fusion / scene layer) Tj ET
+BT /F3 8.5 Tf 54 725.5 Td (  tracker_node) Tj ET
+BT /F3 8.5 Tf 54 715 Td (  occupancy_grid_node) Tj ET
+BT /F3 8.5 Tf 54 704.5 Td (  scene_fusion_node) Tj ET
+BT /F3 8.5 Tf 54 694 Td (        |) Tj ET
+BT /F3 8.5 Tf 54 683.5 Td (        v) Tj ET
+BT /F3 8.5 Tf 54 673 Td (ADAS supervisor) Tj ET
+BT /F3 8.5 Tf 54 662.5 Td (  subscribes vehicle + perception + fused scene) Tj ET
+BT /F3 8.5 Tf 54 652 Td (  publishes /vehicle/ai_state) Tj ET
+BT /F3 8.5 Tf 54 641.5 Td (        |) Tj ET
+BT /F3 8.5 Tf 54 631 Td (        v) Tj ET
+BT /F3 8.5 Tf 54 620.5 Td (Existing MQTT, dashboard, and cloud path) Tj ET
+BT /F2 13 Tf 54 604 Td (New ROS Packages) Tj ET
+BT /F3 8.5 Tf 54 585 Td (ros2_ws/src/) Tj ET
+BT /F3 8.5 Tf 54 574.5 Td (  vehicle_sensor_bridge/) Tj ET
+BT /F3 8.5 Tf 54 564 Td (    camera_bridge_node.py or .cpp) Tj ET
+BT /F3 8.5 Tf 54 553.5 Td (    radar_bridge_node.py or .cpp) Tj ET
+BT /F3 8.5 Tf 54 543 Td (    imu_bridge_node.py or .cpp) Tj ET
+BT /F3 8.5 Tf 54 532.5 Td () Tj ET
+BT /F3 8.5 Tf 54 522 Td (  vehicle_perception_nodes/) Tj ET
+BT /F3 8.5 Tf 54 511.5 Td (    lane_detector_node.py or .cpp) Tj ET
+BT /F3 8.5 Tf 54 501 Td (    object_detector_node.py or .cpp) Tj ET
+BT /F3 8.5 Tf 54 490.5 Td (    blind_spot_node.py) Tj ET
+BT /F3 8.5 Tf 54 480 Td (    traffic_light_node.py) Tj ET
+BT /F3 8.5 Tf 54 469.5 Td (    free_space_node.py) Tj ET
+BT /F3 8.5 Tf 54 459 Td (    config/) Tj ET
+BT /F3 8.5 Tf 54 448.5 Td (      lane_detector.yaml) Tj ET
+BT /F3 8.5 Tf 54 438 Td (      object_detector.yaml) Tj ET
+BT /F3 8.5 Tf 54 427.5 Td (      blind_spot.yaml) Tj ET
+BT /F3 8.5 Tf 54 417 Td () Tj ET
+BT /F3 8.5 Tf 54 406.5 Td (  vehicle_fusion_nodes/) Tj ET
+BT /F3 8.5 Tf 54 396 Td (    tracker_node.py) Tj ET
+BT /F3 8.5 Tf 54 385.5 Td (    scene_fusion_node.py) Tj ET
+BT /F3 8.5 Tf 54 375 Td (    occupancy_grid_node.py) Tj ET
+BT /F3 8.5 Tf 54 364.5 Td () Tj ET
+BT /F3 8.5 Tf 54 354 Td (  vehicle_model_assets/) Tj ET
+BT /F3 8.5 Tf 54 343.5 Td (    lane_segmentation/model.onnx) Tj ET
+BT /F3 8.5 Tf 54 333 Td (    lane_segmentation/model.engine) Tj ET
+BT /F3 8.5 Tf 54 322.5 Td (    object_detection/model.onnx) Tj ET
+BT /F3 8.5 Tf 54 312 Td (    object_detection/model.engine) Tj ET
+BT /F3 8.5 Tf 54 301.5 Td (    labels.txt) Tj ET
+BT /F1 10 Tf 54 285 Td (For early prototyping, publish JSON on std_msgs/String to stay compatible with the current) Tj ET
+BT /F1 10 Tf 54 272 Td (/vehicle/ai_state pattern. For a serious system, replace JSON with custom vehicle_interfaces) Tj ET
+BT /F1 10 Tf 54 259 Td (messages for lane geometry, detections, tracked objects, and scene state.) Tj ET
+BT /F2 13 Tf 54 242 Td (Topic Contracts) Tj ET
+BT /F1 10 Tf 54 223 Td (- /sensors/camera/front/image_raw: front camera frames, ideally sensor_msgs/msg/Image plus) Tj ET
+BT /F1 10 Tf 54 210 Td (  CameraInfo.) Tj ET
+BT /F1 10 Tf 54 195 Td (- /perception/lane_detection: lane availability, confidence, offset, curvature, lane width,) Tj ET
+BT /F1 10 Tf 54 182 Td (  departure warning, and source.) Tj ET
+BT /F1 10 Tf 54 167 Td (- /perception/objects: detected objects from front/side/rear cameras with class, box,) Tj ET
+BT /F1 10 Tf 54 154 Td (  confidence, tracking id, and estimated range if available.) Tj ET
+BT /F1 10 Tf 54 139 Td (- /perception/blind_spot: left/right occupied flags, confidence, object class, range, relative) Tj ET
+BT /F1 10 Tf 54 126 Td (  speed, and reason.) Tj ET
+BT /F1 10 Tf 54 111 Td (- /perception/free_space: drivable area mask or polygon, useful for low-speed autonomy and) Tj ET
+BT /F1 10 Tf 54 98 Td (  collision checks.) Tj ET
+BT /F1 10 Tf 54 83 Td (- /vehicle/scene: fused world state consumed by the ADAS supervisor.) Tj ET
+BT /F1 10 Tf 54 68 Td (- /vehicle/ai_state: existing dashboard payload, extended with a perception section while) Tj ET
+BT /F1 8 Tf 54 28 Td (Vehicle ROS 2 EdgeX Qt AI - Autonomous Perception Plan - Page 2) Tj ET
+endstream
+endobj
+9 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> >> /Contents 8 0 R >>
+endobj
+10 0 obj
+<< /Length 3880 >>
+stream
+BT /F1 10 Tf 54 736 Td (  preserving vehicle, ai, and adas sections.) Tj ET
+BT /F2 13 Tf 54 721 Td (Lane Detection Design) Tj ET
+BT /F1 10 Tf 54 702 Td (Use semantic segmentation or a lane-specific network. A practical first version is a SegFormer) Tj ET
+BT /F1 10 Tf 54 689 Td (or U-Net style lane segmentation model trained on lane masks. The node converts the mask into) Tj ET
+BT /F1 10 Tf 54 676 Td (lane boundaries, estimates ego lane offset and curvature, and publishes confidence-gated lane) Tj ET
+BT /F1 10 Tf 54 663 Td (state.) Tj ET
+BT /F3 8.5 Tf 54 646 Td (front camera image) Tj ET
+BT /F3 8.5 Tf 54 635.5 Td (  -> resize / normalize) Tj ET
+BT /F3 8.5 Tf 54 625 Td (  -> lane segmentation model) Tj ET
+BT /F3 8.5 Tf 54 614.5 Td (  -> lane mask) Tj ET
+BT /F3 8.5 Tf 54 604 Td (  -> post-process mask) Tj ET
+BT /F3 8.5 Tf 54 593.5 Td (  -> fit lane boundaries as polylines/splines) Tj ET
+BT /F3 8.5 Tf 54 583 Td (  -> compute lane_offset_m, curvature, lane_width_m, confidence) Tj ET
+BT /F3 8.5 Tf 54 572.5 Td (  -> publish /perception/lane_detection) Tj ET
+BT /F3 8.5 Tf 54 556 Td (Example /perception/lane_detection JSON:) Tj ET
+BT /F3 8.5 Tf 54 545.5 Td ({) Tj ET
+BT /F3 8.5 Tf 54 535 Td (  "available": true,) Tj ET
+BT /F3 8.5 Tf 54 524.5 Td (  "source": "front_camera_segmentation",) Tj ET
+BT /F3 8.5 Tf 54 514 Td (  "confidence": 0.93,) Tj ET
+BT /F3 8.5 Tf 54 503.5 Td (  "lane_offset_m": -0.12,) Tj ET
+BT /F3 8.5 Tf 54 493 Td (  "lane_width_m": 3.6,) Tj ET
+BT /F3 8.5 Tf 54 482.5 Td (  "curvature": 0.002,) Tj ET
+BT /F3 8.5 Tf 54 472 Td (  "departure_warning": false) Tj ET
+BT /F3 8.5 Tf 54 461.5 Td (}) Tj ET
+BT /F2 13 Tf 54 445 Td (Blind Spot Detection Design) Tj ET
+BT /F1 10 Tf 54 426 Td (Blind spot detection should be built from object detection, tracking, and calibrated) Tj ET
+BT /F1 10 Tf 54 413 Td (vehicle-frame zones. Do not make it a raw one-model boolean. Fuse side/rear camera detections) Tj ET
+BT /F1 10 Tf 54 400 Td (with radar when available, transform objects into the vehicle frame, then check whether tracked) Tj ET
+BT /F1 10 Tf 54 387 Td (objects intersect left/right blind spot polygons.) Tj ET
+BT /F3 8.5 Tf 54 370 Td (left/right rear camera and radar) Tj ET
+BT /F3 8.5 Tf 54 359.5 Td (  -> object detection) Tj ET
+BT /F3 8.5 Tf 54 349 Td (  -> multi-frame tracking) Tj ET
+BT /F3 8.5 Tf 54 338.5 Td (  -> camera/radar calibration and transform) Tj ET
+BT /F3 8.5 Tf 54 328 Td (  -> vehicle-frame object position) Tj ET
+BT /F3 8.5 Tf 54 317.5 Td (  -> blind spot zone intersection) Tj ET
+BT /F3 8.5 Tf 54 307 Td (  -> relative speed / time-to-collision estimate) Tj ET
+BT /F3 8.5 Tf 54 296.5 Td (  -> publish /perception/blind_spot) Tj ET
+BT /F3 8.5 Tf 54 280 Td (Example /perception/blind_spot JSON:) Tj ET
+BT /F3 8.5 Tf 54 269.5 Td ({) Tj ET
+BT /F3 8.5 Tf 54 259 Td (  "left": {) Tj ET
+BT /F3 8.5 Tf 54 248.5 Td (    "occupied": true,) Tj ET
+BT /F3 8.5 Tf 54 238 Td (    "confidence": 0.88,) Tj ET
+BT /F3 8.5 Tf 54 227.5 Td (    "object_class": "vehicle",) Tj ET
+BT /F3 8.5 Tf 54 217 Td (    "range_m": 7.4,) Tj ET
+BT /F3 8.5 Tf 54 206.5 Td (    "relative_speed_mps": -2.1) Tj ET
+BT /F3 8.5 Tf 54 196 Td (  },) Tj ET
+BT /F3 8.5 Tf 54 185.5 Td (  "right": {) Tj ET
+BT /F3 8.5 Tf 54 175 Td (    "occupied": false,) Tj ET
+BT /F3 8.5 Tf 54 164.5 Td (    "confidence": 0.96) Tj ET
+BT /F3 8.5 Tf 54 154 Td (  }) Tj ET
+BT /F3 8.5 Tf 54 143.5 Td (}) Tj ET
+BT /F2 13 Tf 54 127 Td (Modern ADAS Features Roadmap) Tj ET
+BT /F1 10 Tf 54 108 Td (- Lane detection and lane departure warning from front camera segmentation.) Tj ET
+BT /F1 10 Tf 54 93 Td (- Blind spot detection from side/rear cameras, preferably fused with short-range radar.) Tj ET
+BT /F1 10 Tf 54 78 Td (- Forward vehicle, pedestrian, cyclist, and obstacle detection with object tracking.) Tj ET
+BT /F1 8 Tf 54 28 Td (Vehicle ROS 2 EdgeX Qt AI - Autonomous Perception Plan - Page 3) Tj ET
+endstream
+endobj
+11 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> >> /Contents 10 0 R >>
+endobj
+12 0 obj
+<< /Length 4627 >>
+stream
+BT /F1 10 Tf 54 736 Td (- Adaptive cruise advisory from lead vehicle distance, relative speed, and ego speed.) Tj ET
+BT /F1 10 Tf 54 721 Td (- Forward collision warning and emergency braking advisory, safety-gated and deterministic.) Tj ET
+BT /F1 10 Tf 54 706 Td (- Traffic light and traffic sign recognition.) Tj ET
+BT /F1 10 Tf 54 691 Td (- Drivable area / free-space segmentation.) Tj ET
+BT /F1 10 Tf 54 676 Td (- Surround-view occupancy map from camera/radar/LiDAR if available.) Tj ET
+BT /F1 10 Tf 54 661 Td (- Driver monitoring camera for distraction, drowsiness, and seatbelt/occupancy status.) Tj ET
+BT /F1 10 Tf 54 646 Td (- GNSS + IMU + wheel odometry localization, then prediction/planning/control only after) Tj ET
+BT /F1 10 Tf 54 633 Td (  perception is stable.) Tj ET
+BT /F2 13 Tf 54 618 Td (Training Pipeline) Tj ET
+BT /F3 8.5 Tf 54 599 Td (collect rosbag2 sensor data) Tj ET
+BT /F3 8.5 Tf 54 588.5 Td (  -> extract synchronized frames and telemetry) Tj ET
+BT /F3 8.5 Tf 54 578 Td (  -> label lanes, objects, blind spot events, signs, lights, free space) Tj ET
+BT /F3 8.5 Tf 54 567.5 Td (  -> train or fine-tune model in PyTorch or NVIDIA TAO) Tj ET
+BT /F3 8.5 Tf 54 557 Td (  -> evaluate with held-out data and scenario tests) Tj ET
+BT /F3 8.5 Tf 54 546.5 Td (  -> export ONNX) Tj ET
+BT /F3 8.5 Tf 54 536 Td (  -> generate TensorRT engine for target hardware) Tj ET
+BT /F3 8.5 Tf 54 525.5 Td (  -> deploy in ROS 2 perception node) Tj ET
+BT /F3 8.5 Tf 54 515 Td (  -> replay rosbags and compare outputs) Tj ET
+BT /F3 8.5 Tf 54 504.5 Td (  -> run simulation and closed-course validation) Tj ET
+BT /F1 10 Tf 54 488 Td (- Lane labels: lane masks, lane boundaries, drivable area, lane departure states.) Tj ET
+BT /F1 10 Tf 54 473 Td (- Object labels: vehicles, pedestrians, cyclists, motorcycles, traffic cones, barriers, signs,) Tj ET
+BT /F1 10 Tf 54 460 Td (  lights.) Tj ET
+BT /F1 10 Tf 54 445 Td (- Blind spot labels: object track id, side, occupied zone, relative position, relative speed,) Tj ET
+BT /F1 10 Tf 54 432 Td (  event start/end.) Tj ET
+BT /F1 10 Tf 54 417 Td (- Evaluation: precision/recall, mean average precision for objects, IoU for segmentation, lane) Tj ET
+BT /F1 10 Tf 54 404 Td (  offset error, false-positive rate, false-negative rate, latency, sensor dropout behavior.) Tj ET
+BT /F2 13 Tf 54 389 Td (NVIDIA Runtime Choices) Tj ET
+BT /F1 10 Tf 54 370 Td (- Isaac ROS DNN Inference: ROS 2 TensorRT/Triton inference pattern with encoder, inference,) Tj ET
+BT /F1 10 Tf 54 357 Td (  and decoder nodes.) Tj ET
+BT /F1 10 Tf 54 342 Td (- Isaac ROS Image Segmentation: useful for lane masks, free-space segmentation, and) Tj ET
+BT /F1 10 Tf 54 329 Td (  pixel-level scene understanding.) Tj ET
+BT /F1 10 Tf 54 314 Td (- Isaac ROS Object Detection: useful for vehicle/pedestrian/cyclist detection with YOLOv8,) Tj ET
+BT /F1 10 Tf 54 301 Td (  RT-DETR, DetectNet, or Grounding DINO style packages.) Tj ET
+BT /F1 10 Tf 54 286 Td (- NVIDIA TAO: train or fine-tune computer vision models, export ONNX, and generate TensorRT) Tj ET
+BT /F1 10 Tf 54 273 Td (  engines for deployment.) Tj ET
+BT /F1 10 Tf 54 258 Td (- DeepStream: useful if you want a high-throughput video analytics pipeline outside pure ROS,) Tj ET
+BT /F1 10 Tf 54 245 Td (  but for this repo ROS-native Isaac nodes fit better.) Tj ET
+BT /F1 10 Tf 54 230 Td (- Hosted NVIDIA API/NIM: useful for text summaries, incident explanations, report generation,) Tj ET
+BT /F1 10 Tf 54 217 Td (  and prototype assistants. Not suitable for per-frame vehicle perception loops.) Tj ET
+BT /F2 13 Tf 54 202 Td (ADAS Supervisor Changes) Tj ET
+BT /F1 10 Tf 54 183 Td (Modify the current ai_risk_node so it consumes /vehicle/state plus perception/fusion topics.) Tj ET
+BT /F1 10 Tf 54 170 Td (Keep deterministic rules for final ADAS decisions. The model output should inform decisions, but) Tj ET
+BT /F1 10 Tf 54 157 Td (safety actions must depend on explicit thresholds, confidence, freshness, and fallback behavior.) Tj ET
+BT /F1 10 Tf 54 140 Td (- Replace simulated lane detection from steering angle when /perception/lane_detection is) Tj ET
+BT /F1 10 Tf 54 127 Td (  fresh and confident.) Tj ET
+BT /F1 10 Tf 54 112 Td (- Add blind spot gating to lane_change decisions. If left indicator is active and left blind) Tj ET
+BT /F1 10 Tf 54 99 Td (  spot is occupied, block left lane change.) Tj ET
+BT /F1 10 Tf 54 84 Td (- Add lead vehicle distance and relative speed to adaptive_cruise and) Tj ET
+BT /F1 10 Tf 54 71 Td (  forward_collision_warning sections.) Tj ET
+BT /F1 8 Tf 54 28 Td (Vehicle ROS 2 EdgeX Qt AI - Autonomous Perception Plan - Page 4) Tj ET
+endstream
+endobj
+13 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> >> /Contents 12 0 R >>
+endobj
+14 0 obj
+<< /Length 4086 >>
+stream
+BT /F1 10 Tf 54 736 Td (- Add perception health to the MQTT dashboard payload: camera status, model latency,) Tj ET
+BT /F1 10 Tf 54 723 Td (  confidence, stale-topic warnings, and fallback mode.) Tj ET
+BT /F2 13 Tf 54 708 Td (Dashboard and Cloud Integration) Tj ET
+BT /F1 10 Tf 54 689 Td (- Extend the existing vehicle/dashboard/state JSON with a perception section. This keeps the) Tj ET
+BT /F1 10 Tf 54 676 Td (  Qt and cloud path compatible with the current MQTT design.) Tj ET
+BT /F1 10 Tf 54 661 Td (- Qt MyCar/ADAS screen can show lane confidence, blind spot left/right state, lead vehicle) Tj ET
+BT /F1 10 Tf 54 648 Td (  distance, and perception health.) Tj ET
+BT /F1 10 Tf 54 633 Td (- Cloud receiver can log high-risk perception events and summarize repeated failure modes, but) Tj ET
+BT /F1 10 Tf 54 620 Td (  should not participate in real-time control.) Tj ET
+BT /F3 8.5 Tf 54 605 Td (Suggested payload addition:) Tj ET
+BT /F3 8.5 Tf 54 594.5 Td ("perception": {) Tj ET
+BT /F3 8.5 Tf 54 584 Td (  "lane_detection": { ... },) Tj ET
+BT /F3 8.5 Tf 54 573.5 Td (  "blind_spot": { ... },) Tj ET
+BT /F3 8.5 Tf 54 563 Td (  "objects": { "lead_vehicle_distance_m": 31.2, "tracked_count": 6 },) Tj ET
+BT /F3 8.5 Tf 54 552.5 Td (  "health": {) Tj ET
+BT /F3 8.5 Tf 54 542 Td (    "front_camera_fresh": true,) Tj ET
+BT /F3 8.5 Tf 54 531.5 Td (    "lane_model_latency_ms": 18.4,) Tj ET
+BT /F3 8.5 Tf 54 521 Td (    "object_model_latency_ms": 22.7,) Tj ET
+BT /F3 8.5 Tf 54 510.5 Td (    "fallback_mode": false) Tj ET
+BT /F3 8.5 Tf 54 500 Td (  }) Tj ET
+BT /F3 8.5 Tf 54 489.5 Td (}) Tj ET
+BT /F2 13 Tf 54 473 Td (Safety Constraints) Tj ET
+BT /F1 10 Tf 54 454 Td (- Treat the system as advisory only until validated in simulation, rosbag replay, and private) Tj ET
+BT /F1 10 Tf 54 441 Td (  closed-course testing.) Tj ET
+BT /F1 10 Tf 54 426 Td (- Do not connect perception outputs directly to steering, brake, or throttle commands on) Tj ET
+BT /F1 10 Tf 54 413 Td (  public roads.) Tj ET
+BT /F1 10 Tf 54 398 Td (- Every perception topic needs timestamp checks, confidence checks, timeout behavior, and) Tj ET
+BT /F1 10 Tf 54 385 Td (  diagnostics.) Tj ET
+BT /F1 10 Tf 54 370 Td (- Use fail-closed rules: if sensor data is stale or confidence is low, disable the) Tj ET
+BT /F1 10 Tf 54 357 Td (  corresponding assist feature instead of assuming safe conditions.) Tj ET
+BT /F1 10 Tf 54 342 Td (- Keep deterministic safety rules outside neural network outputs. Models perceive; supervisor) Tj ET
+BT /F1 10 Tf 54 329 Td (  logic decides.) Tj ET
+BT /F2 13 Tf 54 314 Td (Implementation Phases) Tj ET
+BT /F1 10 Tf 54 295 Td (- Phase 0: Define messages/topics and add perception placeholders to /vehicle/ai_state and) Tj ET
+BT /F1 10 Tf 54 282 Td (  dashboard JSON.) Tj ET
+BT /F1 10 Tf 54 267 Td (- Phase 1: Add camera bridge and rosbag replay workflow. Use recorded or public video before) Tj ET
+BT /F1 10 Tf 54 254 Td (  live hardware.) Tj ET
+BT /F1 10 Tf 54 239 Td (- Phase 2: Implement lane_detector_node with a pretrained/fine-tuned segmentation model and) Tj ET
+BT /F1 10 Tf 54 226 Td (  publish lane geometry.) Tj ET
+BT /F1 10 Tf 54 211 Td (- Phase 3: Implement object_detector_node and blind_spot_node with camera zones, tracking, and) Tj ET
+BT /F1 10 Tf 54 198 Td (  optional radar fusion.) Tj ET
+BT /F1 10 Tf 54 183 Td (- Phase 4: Add scene_fusion_node for tracked objects, lead vehicle, lane state, free space,) Tj ET
+BT /F1 10 Tf 54 170 Td (  and health aggregation.) Tj ET
+BT /F1 10 Tf 54 155 Td (- Phase 5: Update ai_risk_node into an ADAS supervisor and update Qt dashboard visualizations.) Tj ET
+BT /F1 10 Tf 54 140 Td (- Phase 6: Add cloud reporting and offline NVIDIA API summaries for incidents and model) Tj ET
+BT /F1 10 Tf 54 127 Td (  performance.) Tj ET
+BT /F1 10 Tf 54 112 Td (- Phase 7: Validate with tests, rosbags, simulation, and closed-course checks before any real) Tj ET
+BT /F1 10 Tf 54 99 Td (  actuation.) Tj ET
+BT /F2 13 Tf 54 84 Td (Project Files To Touch First) Tj ET
+BT /F1 8 Tf 54 28 Td (Vehicle ROS 2 EdgeX Qt AI - Autonomous Perception Plan - Page 5) Tj ET
+endstream
+endobj
+15 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> >> /Contents 14 0 R >>
+endobj
+16 0 obj
+<< /Length 3330 >>
+stream
+BT /F1 10 Tf 54 736 Td (- ros2_ws/src/vehicle_ai_nodes/vehicle_ai_nodes/ai_risk_node.py: evolve into supervisor) Tj ET
+BT /F1 10 Tf 54 723 Td (  consuming perception topics.) Tj ET
+BT /F1 10 Tf 54 708 Td (- ros2_ws/src/vehicle_ai_nodes/config/ai_risk.yaml: add feature flags, topic names,) Tj ET
+BT /F1 10 Tf 54 695 Td (  stale-timeout limits, and confidence thresholds.) Tj ET
+BT /F1 10 Tf 54 680 Td (- ros2_ws/src/vehicle_interfaces/msg/: add typed perception messages once JSON prototype) Tj ET
+BT /F1 10 Tf 54 667 Td (  stabilizes.) Tj ET
+BT /F1 10 Tf 54 652 Td (- ros2_ws/src/ros_mqtt_bridge/ros_mqtt_bridge/ros_to_mqtt_node.py: probably unchanged if) Tj ET
+BT /F1 10 Tf 54 639 Td (  /vehicle/ai_state remains JSON.) Tj ET
+BT /F1 10 Tf 54 624 Td (- qt_dashboard/App/MyCarScreen.qml and related ADAS manager code: display lane confidence,) Tj ET
+BT /F1 10 Tf 54 611 Td (  blind spot state, lead vehicle, and perception health.) Tj ET
+BT /F1 10 Tf 54 596 Td (- cloud_service/cloud_receiver.py: log perception events and summarize fleet risk later.) Tj ET
+BT /F2 13 Tf 54 581 Td (Recommended First Build) Tj ET
+BT /F1 10 Tf 54 562 Td (The most useful first milestone is real lane detection plus blind spot status shown in the) Tj ET
+BT /F1 10 Tf 54 549 Td (dashboard, with no actuation. That gives visible value, exercises camera input, model inference,) Tj ET
+BT /F1 10 Tf 54 536 Td (ROS topics, MQTT transport, and Qt display without creating a safety-critical control loop.) Tj ET
+BT /F3 8.5 Tf 54 519 Td (Milestone 1 output:) Tj ET
+BT /F3 8.5 Tf 54 508.5 Td (  /perception/lane_detection) Tj ET
+BT /F3 8.5 Tf 54 498 Td (  /perception/blind_spot) Tj ET
+BT /F3 8.5 Tf 54 487.5 Td (  /vehicle/ai_state includes perception.lane_detection and perception.blind_spot) Tj ET
+BT /F3 8.5 Tf 54 477 Td (  Qt dashboard shows lane offset/confidence and left/right blind spot warnings) Tj ET
+BT /F3 8.5 Tf 54 466.5 Td (  Cloud receiver logs high-risk events) Tj ET
+BT /F2 13 Tf 54 450 Td (Sources) Tj ET
+BT /F1 10 Tf 54 431 Td (- NVIDIA Isaac ROS DNN Inference:) Tj ET
+BT /F1 10 Tf 54 418 Td (  https://nvidia-isaac-ros.github.io/repositories_and_packages/isaac_ros_dnn_inference/) Tj ET
+BT /F1 10 Tf 54 403 Td (- NVIDIA Isaac ROS TensorRT and Triton notes:) Tj ET
+BT /F1 10 Tf 54 390 Td (  https://nvidia-isaac-ros.github.io/concepts/dnn_inference/tensorrt_and_triton_info.html) Tj ET
+BT /F1 10 Tf 54 375 Td (- NVIDIA Isaac ROS Image Segmentation:) Tj ET
+BT /F1 10 Tf 54 362 Td (  https://nvidia-isaac-ros.github.io/repositories_and_packages/isaac_ros_image_segmentation/) Tj ET
+BT /F1 10 Tf 54 347 Td (- NVIDIA Isaac ROS Object Detection:) Tj ET
+BT /F1 10 Tf 54 334 Td (  https://nvidia-isaac-ros.github.io/repositories_and_packages/isaac_ros_object_detection/) Tj ET
+BT /F1 10 Tf 54 319 Td (- NVIDIA TAO Deploy overview:) Tj ET
+BT /F1 10 Tf 54 306 Td (  https://docs.nvidia.com/tao/tao-toolkit/6.25.07/text/tao_deploy/tao_deploy_overview.html) Tj ET
+BT /F1 10 Tf 54 291 Td (- Autoware overview: https://autoware.org/autoware-overview/) Tj ET
+BT /F1 10 Tf 54 276 Td (- Autoware planning architecture reference:) Tj ET
+BT /F1 10 Tf 54 263 Td (  https://tier4.github.io/autoware-documentation/latest/design/autoware-architecture/planning/) Tj ET
+BT /F1 8 Tf 54 28 Td (Vehicle ROS 2 EdgeX Qt AI - Autonomous Perception Plan - Page 6) Tj ET
+endstream
+endobj
+17 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> >> /Contents 16 0 R >>
+endobj
+xref
+0 18
+0000000000 65535 f 
+0000000015 00000 n 
+0000000064 00000 n 
+0000000155 00000 n 
+0000000225 00000 n 
+0000000300 00000 n 
+0000000368 00000 n 
+0000004260 00000 n 
+0000004406 00000 n 
+0000008365 00000 n 
+0000008511 00000 n 
+0000012444 00000 n 
+0000012592 00000 n 
+0000017272 00000 n 
+0000017420 00000 n 
+0000021559 00000 n 
+0000021707 00000 n 
+0000025090 00000 n 
+trailer
+<< /Size 18 /Root 1 0 R >>
+startxref
+25238
+%%EOF

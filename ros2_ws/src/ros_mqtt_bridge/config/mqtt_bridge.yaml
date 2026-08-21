@@ -1,0 +1,12 @@
+ros_to_mqtt_node:
+  ros__parameters:
+    mqtt_host: 127.0.0.1
+    mqtt_port: 1883
+    mqtt_topic: vehicle/dashboard/state
+    mqtt_qos: 0
+    mqtt_retain: false
+    mqtt_client_id: ""
+    mqtt_username: ""
+    mqtt_password: ""
+    http_export_url: ""
+    http_timeout_sec: 2.0

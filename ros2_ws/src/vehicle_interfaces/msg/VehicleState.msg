@@ -1,0 +1,12 @@
+float32 speed
+float32 fuel
+bool charging
+float32 range
+bool warning
+float32 rpm
+bool left_signal
+bool right_signal
+bool hazard
+string gear
+float32 steering_angle
+string drive_mode

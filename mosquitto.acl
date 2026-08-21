@@ -1,0 +1,5 @@
+user vehicle_bridge
+topic write vehicle/dashboard/state
+
+user vehicle_dashboard
+topic read vehicle/dashboard/state

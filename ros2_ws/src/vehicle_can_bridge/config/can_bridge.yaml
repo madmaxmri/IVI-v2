@@ -1,0 +1,7 @@
+can_bridge_node:
+  ros__parameters:
+    mode: simulation
+    publish_rate_hz: 10.0
+    can_channel: vcan0
+    can_interface: socketcan
+    require_can: false

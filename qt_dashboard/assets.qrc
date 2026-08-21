@@ -1,0 +1,213 @@
+<RCC>
+    <qresource prefix="/">
+        <file>assets/maps/color.png</file>
+        <file>assets/maps/Fabric004_4K_Color.jpg</file>
+        <file>assets/maps/Fabric004_4K_Normal.jpg</file>
+        <file>assets/maps/normal.png</file>
+        <file>assets/maps/Sidewall-Normal.png</file>
+        <file>assets/maps/Sidewall.png</file>
+        <file>assets/maps/Thread-Normal.png</file>
+        <file>assets/maps/Thread.png</file>
+        <file>assets/meshes/bottom_001_mesh.mesh</file>
+        <file>assets/meshes/cockpit_part1_001_mesh.mesh</file>
+        <file>assets/meshes/cockpit_part2_001_mesh.mesh</file>
+        <file>assets/meshes/cockpit_part3_001_mesh.mesh</file>
+        <file>assets/meshes/cockpit_part5_001_mesh.mesh</file>
+        <file>assets/meshes/cockpit_part6_001_mesh.mesh</file>
+        <file>assets/meshes/cockpit_part7_001_mesh.mesh</file>
+        <file>assets/meshes/cockpit_part_001_mesh.mesh</file>
+        <file>assets/meshes/doors_001_001_mesh.mesh</file>
+        <file>assets/meshes/entire_window_part11_001_mesh.mesh</file>
+        <file>assets/meshes/entire_window_part4_001_mesh.mesh</file>
+        <file>assets/meshes/entire_window_part5_001_mesh.mesh</file>
+        <file>assets/meshes/entire_window_part6_001_mesh.mesh</file>
+        <file>assets/meshes/entire_window_part7_001_mesh.mesh</file>
+        <file>assets/meshes/entire_window_part8_001_mesh.mesh</file>
+        <file>assets/meshes/front_Bumper_001_001_mesh.mesh</file>
+        <file>assets/meshes/front_Bumper_001_mesh.mesh</file>
+        <file>assets/meshes/front_bumper_2_001_mesh.mesh</file>
+        <file>assets/meshes/front_fender_part1_001_mesh.mesh</file>
+        <file>assets/meshes/front_fender_part4_001_mesh.mesh</file>
+        <file>assets/meshes/front_fender_part_001_mesh.mesh</file>
+        <file>assets/meshes/headlights_part1_001_mesh.mesh</file>
+        <file>assets/meshes/headlights_part2_001_mesh.mesh</file>
+        <file>assets/meshes/headlights_part3_001_mesh.mesh</file>
+        <file>assets/meshes/headlights_part7_001_mesh.mesh</file>
+        <file>assets/meshes/headlights_part8_001_mesh.mesh</file>
+        <file>assets/meshes/headlights_part9_001_mesh.mesh</file>
+        <file>assets/meshes/headlights_part_001_mesh.mesh</file>
+        <file>assets/meshes/logo_001_mesh.mesh</file>
+        <file>assets/meshes/logo_part1_001_mesh.mesh</file>
+        <file>assets/meshes/plane_mesh.mesh</file>
+        <file>assets/meshes/radiator_001_mesh.mesh</file>
+        <file>assets/meshes/radiator_part3_001_mesh.mesh</file>
+        <file>assets/meshes/rear_bumper_part1_001_mesh.mesh</file>
+        <file>assets/meshes/rear_bumper_part2_001_mesh.mesh</file>
+        <file>assets/meshes/rear_bumper_part3_001_mesh.mesh</file>
+        <file>assets/meshes/rear_bumper_part4_001_mesh.mesh</file>
+        <file>assets/meshes/rear_bumper_part5_001_mesh.mesh</file>
+        <file>assets/meshes/rear_bumper_part6_001_mesh.mesh</file>
+        <file>assets/meshes/rear_bumper_part_001_mesh.mesh</file>
+        <file>assets/meshes/rear_fender_part1_001_mesh.mesh</file>
+        <file>assets/meshes/rear_side_window_001_mesh.mesh</file>
+        <file>assets/meshes/rear_window_001_mesh.mesh</file>
+        <file>assets/meshes/rear_window_part2_001_mesh.mesh</file>
+        <file>assets/meshes/roadster_001_mesh.mesh</file>
+        <file>assets/meshes/roadster_002_mesh.mesh</file>
+        <file>assets/meshes/roadster_003_mesh.mesh</file>
+        <file>assets/meshes/roadster_004_mesh.mesh</file>
+        <file>assets/meshes/roadster_022_mesh.mesh</file>
+        <file>assets/meshes/roadster_026_mesh.mesh</file>
+        <file>assets/meshes/roadster_032_mesh.mesh</file>
+        <file>assets/meshes/roadster_033_mesh.mesh</file>
+        <file>assets/meshes/roadster_049_mesh.mesh</file>
+        <file>assets/meshes/roadster_052_mesh.mesh</file>
+        <file>assets/meshes/roof_part1_001_mesh.mesh</file>
+        <file>assets/meshes/roof_part2_001_mesh.mesh</file>
+        <file>assets/meshes/roof_part_001_mesh.mesh</file>
+        <file>assets/meshes/side_windows_001_mesh.mesh</file>
+        <file>assets/meshes/spoiler_001_mesh.mesh</file>
+        <file>assets/meshes/stop_signal_part1_001_mesh.mesh</file>
+        <file>assets/meshes/stop_signal_part2_001_mesh.mesh</file>
+        <file>assets/meshes/stop_signal_part3_001_001_mesh.mesh</file>
+        <file>assets/meshes/stop_signal_part3_001_mesh.mesh</file>
+        <file>assets/meshes/tail_Lights_part1_001_mesh.mesh</file>
+        <file>assets/meshes/tail_Lights_part2_001_mesh.mesh</file>
+        <file>assets/meshes/tail_Lights_part3_001_mesh.mesh</file>
+        <file>assets/meshes/tail_Lights_part4_001_mesh.mesh</file>
+        <file>assets/meshes/tail_Lights_part5_001_mesh.mesh</file>
+        <file>assets/meshes/tr_DEF_Wheel_Bk_L_mesh.mesh</file>
+        <file>assets/meshes/tr_DEF_Wheel_Bk_R_mesh.mesh</file>
+        <file>assets/meshes/tr_DEF_Wheel_Ft_L_mesh.mesh</file>
+        <file>assets/meshes/tr_DEF_Wheel_Ft_R_mesh.mesh</file>
+        <file>assets/meshes/wheel_part14_001_002_mesh.mesh</file>
+        <file>assets/meshes/wheel_part29_001_003_mesh.mesh</file>
+        <file>assets/meshes/wheel_part29_001_004_mesh.mesh</file>
+        <file>assets/meshes/wheel_part29_001_mesh.mesh</file>
+        <file>assets/meshes/wheel_part3_001_001_mesh.mesh</file>
+        <file>assets/meshes/wheel_part3_001_002_mesh.mesh</file>
+        <file>assets/meshes/wheel_part3_001_003_mesh.mesh</file>
+        <file>assets/meshes/wheel_part3_001_mesh.mesh</file>
+        <file>assets/meshes/wheel_part8_001_mesh.mesh</file>
+        <file>assets/meshes/wheel_part9_001_001_mesh.mesh</file>
+        <file>assets/meshes/wheel_part9_001_002_mesh.mesh</file>
+        <file>assets/meshes/wheel_part9_001_003_mesh.mesh</file>
+        <file>assets/meshes/windshield_000_mesh.mesh</file>
+        <file>assets/textures/color.png</file>
+        <file>assets/textures/Fabric004_4K_Color.jpg</file>
+        <file>assets/textures/Fabric004_4K_Displacement.jpg</file>
+        <file>assets/textures/Fabric004_4K_Metalness.jpg</file>
+        <file>assets/textures/Fabric004_4K_Normal.jpg</file>
+        <file>assets/textures/Fabric004_4K_Roughness.jpg</file>
+        <file>assets/textures/gloss.png</file>
+        <file>assets/textures/normal.png</file>
+        <file>assets/textures/Sidewall-Normal.png</file>
+        <file>assets/textures/Sidewall.png</file>
+        <file>assets/textures/Thread-Normal.png</file>
+        <file>assets/textures/Thread.png</file>
+        <file>assets/tesla_roadster_2020.fbx</file>
+        <file>sounds/indicator.mp3</file>
+        <file>assets/audio/cowboy_in_LA.mp3</file>
+        <file>assets/audio/Dil_Nu.mp3</file>
+        <file>assets/audio/Overdrive.mp3</file>
+        <file>assets/audio/Space_Bound.mp3</file>
+        <file>assets/audio/What_Lovers_Do.mp3</file>
+        <file>assets/audio/With_You.mp3</file>
+        <file>assets/audioImage/cowboyInLA.jpg</file>
+        <file>assets/audioImage/dilNu.jpg</file>
+        <file>assets/audioImage/overdrive.jpg</file>
+        <file>assets/audioImage/spaceBound.jpg</file>
+        <file>assets/audioImage/whatLoversDo.jpg</file>
+        <file>assets/audioImage/withYou.jpg</file>
+        <file>assets/fontawesome/fontawesome.otf</file>
+        <file>assets/fontawesome/Michroma_Regular.ttf</file>
+        <file>assets/fontawesome/OFL.txt</file>
+        <file>assets/icons/.DS_Store</file>
+        <file>assets/icons/Air Back Window.svg</file>
+        <file>assets/icons/Air Down.svg</file>
+        <file>assets/icons/Air Up.svg</file>
+        <file>assets/icons/Air Windshield.svg</file>
+        <file>assets/icons/Back Arrow.svg</file>
+        <file>assets/icons/Backup Camera Picture.png</file>
+        <file>assets/icons/BatteryIcon-2.svg</file>
+        <file>assets/icons/BatteryIcon.svg</file>
+        <file>assets/icons/BatteryIcon_normal.svg</file>
+        <file>assets/icons/BatteryIcon_sports.svg</file>
+        <file>assets/icons/Bluetooth Icon.svg</file>
+        <file>assets/icons/Car Settings Icon.svg</file>
+        <file>assets/icons/Climate Control Icon.svg</file>
+        <file>assets/icons/Cloud Icon.svg</file>
+        <file>assets/icons/Double Arrows.svg</file>
+        <file>assets/icons/double-arrow.svg</file>
+        <file>assets/icons/Down.svg</file>
+        <file>assets/icons/Eco Leaf Icon 2.svg</file>
+        <file>assets/icons/Eco Leaf Icon.svg</file>
+        <file>assets/icons/Erroricon.svg</file>
+        <file>assets/icons/Fan Icon.svg</file>
+        <file>assets/icons/FMStation.svg</file>
+        <file>assets/icons/Front Arrow.svg</file>
+        <file>assets/icons/Heat Seats.svg</file>
+        <file>assets/icons/Home Icon.svg</file>
+        <file>assets/icons/Home-icon-Add.svg</file>
+        <file>assets/icons/jam--repeat.svg</file>
+        <file>assets/icons/left-arrow.svg</file>
+        <file>assets/icons/lock.svg</file>
+        <file>assets/icons/logos--spotify-icon.svg</file>
+        <file>assets/icons/lucide--repeat-1.svg</file>
+        <file>assets/icons/mage--next-fill.svg</file>
+        <file>assets/icons/mage--pause-fill.svg</file>
+        <file>assets/icons/mage--play-fill.svg</file>
+        <file>assets/icons/mage--previous-fill.svg</file>
+        <file>assets/icons/Map Picture.png</file>
+        <file>assets/icons/Media Icon.svg</file>
+        <file>assets/icons/mi--repeat.svg</file>
+        <file>assets/icons/mingcute--shuffle-2-fill.svg</file>
+        <file>assets/icons/music-backword.svg</file>
+        <file>assets/icons/music-forword.svg</file>
+        <file>assets/icons/Navigation Icon.svg</file>
+        <file>assets/icons/Plus-icon-add.svg</file>
+        <file>assets/icons/Power Icon.svg</file>
+        <file>assets/icons/Seat Recline.svg</file>
+        <file>assets/icons/Skip Track Button.svg</file>
+        <file>assets/icons/Sport Flag Icon.svg</file>
+        <file>assets/icons/Sport Flag Icon_battery.svg</file>
+        <file>assets/icons/Straight Arrow.svg</file>
+        <file>assets/icons/Tire Pressure Icon.svg</file>
+        <file>assets/icons/Volume Icon.svg</file>
+        <file>assets/icons/Warning.svg</file>
+        <file>assets/icons/Warningicon.svg</file>
+        <file>assets/icons/Wifi-icon.svg</file>
+        <file>assets/icons/Work-icon-add.svg</file>
+        <file>assets/lock/cR.jpg</file>
+        <file>assets/lock/OIY.jpg</file>
+        <file>assets/lock/TRE.jpg</file>
+        <file>assets/lock/VTR.jpg</file>
+        <file>assets/lock/YI.jpg</file>
+        <file>assets/seatIcons/mdi--car-child-seat.svg</file>
+        <file>assets/seatIcons/mdi--car-seat-cooler.svg</file>
+        <file>assets/seatIcons/mdi--car-seat-heater.svg</file>
+        <file>assets/seatIcons/mdi--car-seat.svg</file>
+        <file>assets/seatIcons/mdi--seat-flat-angled.svg</file>
+        <file>assets/seatIcons/mdi--seat-individual-suite.svg</file>
+        <file>assets/seatIcons/mdi--seat-legroom-extra.svg</file>
+        <file>assets/seatIcons/mdi--seat-legroom-normal.svg</file>
+        <file>assets/seatIcons/mdi--seat-passenger.svg</file>
+        <file>assets/seatIcons/mdi--seat-recline-extra(1).svg</file>
+        <file>assets/seatIcons/mdi--seat-recline-extra.svg</file>
+        <file>assets/seatIcons/mdi--seatbelt.svg</file>
+        <file>assets/icons/lightTheme/Car Settings Icon.svg</file>
+        <file>assets/icons/lightTheme/Climate Control Icon.svg</file>
+        <file>assets/icons/lightTheme/Cloud Icon.svg</file>
+        <file>assets/icons/lightTheme/Home Icon.svg</file>
+        <file>assets/icons/lightTheme/Home-icon-Add.svg</file>
+        <file>assets/icons/lightTheme/lock.svg</file>
+        <file>assets/icons/lightTheme/Navigation Icon.svg</file>
+        <file>assets/icons/lightTheme/Plus-icon-add.svg</file>
+        <file>assets/icons/lightTheme/Power Icon.svg</file>
+        <file>assets/icons/lightTheme/Volume Icon.svg</file>
+        <file>assets/icons/lightTheme/Warning.svg</file>
+        <file>assets/icons/lightTheme/Warningicon.svg</file>
+        <file>assets/icons/lightTheme/Wifi-icon.svg</file>
+        <file>assets/icons/lightTheme/Work-icon-add.svg</file>
+    </qresource>
+</RCC>
